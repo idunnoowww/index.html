@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>a little place for you ♡</title>
+
+  <!-- Google Fonts: Cormorant Garamond, DM Sans, Caveat, DM Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cherry: '#F04458',
+            bubblegum: '#FF7885',
+            strawberry: '#FFB6B9',
+            vanilla: '#FFF0E9',
+            raspberry: '#D92743',
+            peachy: '#FFDAA8',
+            cocoa: '#572B35',
+            creamcard: '#FFF8F4'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+            mono: ['"DM Mono"', 'monospace'],
+          },
+          boxShadow: {
+            'scrapbook': '0 10px 25px -5px rgba(87, 43, 53, 0.08), 0 4px 10px -3px rgba(240, 68, 88, 0.06)',
+            'scrapbook-lg': '0 20px 35px -10px rgba(87, 43, 53, 0.14), 0 6px 14px -4px rgba(240, 68, 88, 0.1)',
+            'sticker': '0 4px 12px rgba(87, 43, 53, 0.12)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --cherry: #F04458;
+      --bubblegum: #FF7885;
+      --strawberry: #FFB6B9;
+      --vanilla: #FFF0E9;
+      --raspberry: #D92743;
+      --peachy: #FFDAA8;
+      --cocoa: #572B35;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--vanilla);
+      color: var(--cocoa);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      /* Subtle scrapbook graph + polka paper texture */
+      background-image:
+        radial-gradient(rgba(240, 68, 88, 0.08) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 182, 185, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 182, 185, 0.18) 1px, transparent 1px);
+      background-size: 28px 28px, 28px 28px, 28px 28px;
+      background-position: 0 0, 14px 14px, 14px 14px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF0E9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FFB6B9;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF7885;
+    }
+
+    /* Scrapbook Washi Tape */
+    .washi-tape {
+      position: absolute;
+      height: 24px;
+      width: 96px;
+      background: rgba(255, 182, 185, 0.65);
+      backdrop-filter: blur(2px);
+      border-left: 2px dashed rgba(255, 255, 255, 0.7);
+      border-right: 2px dashed rgba(255, 255, 255, 0.7);
+      box-shadow: 0 2px 6px rgba(87, 43, 53, 0.06);
+      z-index: 10;
+      pointer-events: none;
+    }
+    .washi-peachy {
+      background: rgba(255, 218, 168, 0.78);
+    }
+    .washi-cherry {
+      background: rgba(255, 120, 133, 0.45);
+    }
+
+    /* Stitched border effect */
+    .stitched-box {
+      border: 1.5px dashed rgba(240, 68, 88, 0.38);
+    }
+
+    /* Page Transitions */
+    .page-section {
+      display: none;
+      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Floating Background Hearts */
+    @keyframes floatUpSlow {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.95);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.45;
+      }
+      85% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(-105vh) rotate(18deg) scale(1.05);
+        opacity: 0;
+      }
+    }
+    .bg-floater {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatUpSlow linear infinite;
+    }
+
+    /* Cute Gentle Bobbing Animation */
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+    .animate-bob {
+      animation: gentleBob 3.6s ease-in-out infinite;
+    }
+
+    /* Pulse Heart */
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.13); }
+      45% { transform: scale(0.97); }
+      65% { transform: scale(1.08); }
+    }
+    .animate-heartbeat {
+      animation: heartBeat 2.2s ease-in-out infinite;
+    }
+
+    /* 3D Interactive Envelope Styles */
+    .envelope-wrapper {
+      perspective: 1100px;
+    }
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.34, 1.45, 0.64, 1), z-index 0.2s;
+      transform-style: preserve-3d;
+    }
+    .envelope-wrapper.is-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    .envelope-wax {
+      transition: transform 0.4s ease, opacity 0.35s ease;
+    }
+    .envelope-wrapper.is-open .envelope-wax {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+      pointer-events: none;
+    }
+
+    /* Lined Scrapbook Letter Paper */
+    .letter-paper {
+      background-color: #FFFBF8;
+      background-image: linear-gradient(rgba(255, 182, 185, 0.26) 1px, transparent 1px);
+      background-size: 100% 2rem;
+      line-height: 2rem;
+    }
+
+    /* Coupon Ticket Perforated Cutouts */
+    .coupon-ticket {
+      position: relative;
+      background: #FFF9F5;
+      border: 2px solid #FFB6B9;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .coupon-ticket:hover:not(.is-redeemed) {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px -8px rgba(240, 68, 88, 0.18);
+    }
+    .coupon-divider {
+      border-top: 2px dashed #FFB6B9;
+      position: relative;
+    }
+    .coupon-divider::before,
+    .coupon-divider::after {
+      content: '';
+      position: absolute;
+      top: -11px;
+      width: 20px;
+      height: 20px;
+      background-color: var(--vanilla);
+      border: 2px solid #FFB6B9;
+      border-radius: 50%;
+    }
+    .coupon-divider::before {
+      left: -26px;
+      border-left-color: transparent;
+      border-bottom-color: transparent;
+      transform: rotate(45deg);
+    }
+    .coupon-divider::after {
+      right: -26px;
+      border-right-color: transparent;
+      border-top-color: transparent;
+      transform: rotate(45deg);
+    }
+
+    /* Redeemed Stamp */
+    .redeemed-stamp {
+      border: 3px double #D92743;
+      color: #D92743;
+      transform: rotate(-11deg);
+      letter-spacing: 0.14em;
+      background: rgba(255, 240, 233, 0.88);
+      box-shadow: 0 2px 8px rgba(217, 39, 67, 0.15);
+    }
+
+    /* Game Canvas Container */
+    #game-canvas {
+      touch-action: none;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Toast Notification Animation */
+    @keyframes popToast {
+      0% { opacity: 0; transform: translateY(10px) scale(0.94); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-pop {
+      animation: popToast 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-strawberry selection:text-cocoa">
+
+  <!-- =========================================================
+       INITIAL LOADING OVERLAY
+  ========================================================== -->
+  <div id="loading-overlay" class="fixed inset-0 z-50 bg-vanilla flex flex-col items-center justify-center transition-opacity duration-700">
+    <div class="relative mb-4 animate-heartbeat">
+      <!-- Cute Cherry & Heart Emblem -->
+      <svg width="68" height="68" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 54C32 54 10 40.5 10 24.5C10 17.5 15.5 12 22.2 12C26.3 12 29.9 14.1 32 17.2C34.1 14.1 37.7 12 41.8 12C48.5 12 54 17.5 54 24.5C54 40.5 32 54 32 54Z" fill="#F04458"/>
+        <path d="M20 20C20 17.5 22 15.5 24.5 15.5" stroke="#FFF0E9" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <p id="loading-text" class="font-hand text-2xl sm:text-3xl text-cocoa tracking-wide">preparing a little something...</p>
+    <div class="mt-3 flex gap-1.5">
+      <span class="w-2 h-2 rounded-full bg-cherry animate-bounce" style="animation-delay: 0ms;"></span>
+      <span class="w-2 h-2 rounded-full bg-bubblegum animate-bounce" style="animation-delay: 150ms;"></span>
+      <span class="w-2 h-2 rounded-full bg-strawberry animate-bounce" style="animation-delay: 300ms;"></span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FLOATING BACKGROUND DECORATIONS
+  ========================================================== -->
+  <div id="floating-bg-container" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       TOP-LEFT FIXED MUSIC PLAYER (NON-BLOCKING)
+  ========================================================== -->
+  <div id="music-widget" class="fixed left-3 top-3 sm:left-4 sm:top-4 z-40 flex flex-col items-start">
+    <button
+      id="music-toggle-btn"
+      onclick="toggleMusicPlayer()"
+      class="group flex items-center gap-2 px-3.5 py-2 rounded-full bg-creamcard/95 backdrop-blur-md border border-strawberry text-cocoa shadow-sticker hover:border-cherry hover:bg-white transition-all duration-200 text-xs sm:text-sm font-medium"
+      aria-label="Toggle music player"
+    >
+      <span id="music-icon" class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-cherry text-white text-[11px] transition-transform group-hover:scale-110">
+        ♪
+      </span>
+      <span id="music-btn-label" class="font-sans tracking-tight">play a little music ♡</span>
+    </button>
+
+    <!-- Collapsible Compact Spotify Player (Starts ONLY when clicked) -->
+    <div
+      id="spotify-drawer"
+      class="hidden mt-2 w-[275px] sm:w-[300px] rounded-2xl overflow-hidden bg-creamcard/95 backdrop-blur-md border-2 border-strawberry shadow-scrapbook-lg p-1.5 transition-all"
+    >
+      <div class="flex items-center justify-between px-2 py-1 text-[11px] font-mono text-cocoa/75">
+        <span>our little soundtrack ♡</span>
+        <button onclick="toggleMusicPlayer()" class="hover:text-cherry font-bold px-1">✕</button>
+      </div>
+      <div id="spotify-embed-slot" class="rounded-xl overflow-hidden bg-vanilla"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN NAVIGATION BAR (TOP PILL NAV)
+  ========================================================== -->
+  <header class="relative z-30 pt-16 sm:pt-5 px-3 sm:px-6 max-w-4xl mx-auto w-full">
+    <nav aria-label="Primary Navigation" class="flex justify-center">
+      <div class="inline-flex flex-wrap items-center justify-center gap-1 sm:gap-2 px-3 sm:px-5 py-2 rounded-full bg-creamcard/90 backdrop-blur-md border border-strawberry/80 shadow-scrapbook">
+        <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 bg-cherry text-white shadow-sm">
+          home
+        </button>
+        <span class="text-strawberry select-none text-xs">·</span>
+        <button onclick="navigateTo('game')" data-nav="game" class="nav-link px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-cocoa hover:bg-strawberry/25 transition-all duration-200">
+          game
+        </button>
+        <span class="text-strawberry select-none text-xs">·</span>
+        <button onclick="navigateTo('letter')" data-nav="letter" class="nav-link px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-cocoa hover:bg-strawberry/25 transition-all duration-200">
+          letter
+        </button>
+        <span class="text-strawberry select-none text-xs">·</span>
+        <button onclick="navigateTo('openwhen')" data-nav="openwhen" class="nav-link px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-cocoa hover:bg-strawberry/25 transition-all duration-200">
+          open when
+        </button>
+        <span class="text-strawberry select-none text-xs">·</span>
+        <button onclick="navigateTo('coupons')" data-nav="coupons" class="nav-link px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-cocoa hover:bg-strawberry/25 transition-all duration-200">
+          coupons
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT AREA (FIVE PAGES)
+  ========================================================== -->
+  <main class="relative z-20 flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         PAGE 01 — HOME
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+    <section id="page-home" class="page-section active">
+      <div class="relative bg-creamcard rounded-[2rem] border-2 border-strawberry/70 shadow-scrapbook-lg p-6 sm:p-10 md:p-12 text-center overflow-visible">
+        <!-- Washi Tape Accents -->
+        <div class="washi-tape -top-3 left-8 sm:left-14 -rotate-6 rounded-sm"></div>
+        <div class="washi-tape washi-peachy -top-3 right-8 sm:right-14 rotate-6 rounded-sm"></div>
+
+        <!-- Floating Scrapbook Sticky Tags (Desktop & Mobile friendly) -->
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-6">
+          <span id="home-tag-1" class="inline-block px-3 py-1 rounded-full bg-peachy/65 border border-peachy text-cocoa font-hand text-base sm:text-lg -rotate-2 shadow-sm">
+            made with a little extra love.
+          </span>
+          <span id="home-tag-2" class="inline-block px-3 py-1 rounded-full bg-strawberry/35 border border-strawberry/60 text-cocoa font-hand text-base sm:text-lg rotate-1 shadow-sm">
+            you're always welcome here.
+          </span>
+        </div>
+
+        <!-- Animated Envelope & Cherry Hero Illustration -->
+        <div class="relative inline-flex items-center justify-center my-2 sm:my-4 animate-bob">
+          <div class="relative w-36 h-28 sm:w-44 sm:h-32 cursor-pointer group" onclick="navigateTo('letter')" title="open your love letter ♡">
+            <!-- Soft glow behind envelope -->
+            <div class="absolute inset-0 bg-bubblegum/25 rounded-full blur-xl scale-110 group-hover:scale-125 transition-transform"></div>
+            <!-- SVG Cute Scrapbook Envelope with Cherries -->
+            <svg viewBox="0 0 200 150" class="w-full h-full drop-shadow-md relative z-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Envelope Back -->
+              <rect x="18" y="34" width="164" height="102" rx="16" fill="#FFDAA8" stroke="#F04458" stroke-width="3"/>
+              <!-- Letter peeking out -->
+              <rect x="32" y="18" width="136" height="80" rx="10" fill="#FFFBF8" stroke="#FFB6B9" stroke-width="2.5"/>
+              <line x1="50" y1="34" x2="120" y2="34" stroke="#FFB6B9" stroke-width="3" stroke-linecap="round"/>
+              <line x1="50" y1="46" x2="145" y2="46" stroke="#FFDAA8" stroke-width="3" stroke-linecap="round"/>
+              <!-- Envelope Bottom Flaps -->
+              <path d="M20 42L100 96L180 42V122C180 129.732 173.732 136 166 136H34C26.268 136 20 129.732 20 122V42Z" fill="#FFF0E9" stroke="#F04458" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M22 132L76 84M178 132L124 84" stroke="#FFB6B9" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Wax Heart Seal -->
+              <circle cx="100" cy="92" r="18" fill="#F04458"/>
+              <path d="M100 101C100 101 89 94.2 89 87.2C89 84.1 91.4 81.8 94.4 81.8C96.5 81.8 98.4 82.9 100 84.6C101.6 82.9 103.5 81.8 105.6 81.8C108.6 81.8 111 84.1 111 87.2C111 94.2 100 101 100 101Z" fill="#FFF0E9"/>
+              <!-- Little Cherry Charm on Top Right -->
+              <path d="M164 26C166 16 174 10 182 10" stroke="#572B35" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M178 28C178 19 180 13 182 10" stroke="#572B35" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="162" cy="29" r="7" fill="#D92743"/>
+              <circle cx="177" cy="31" r="7" fill="#F04458"/>
+              <circle cx="160" cy="27" r="1.8" fill="#FFF0E9"/>
+              <circle cx="175" cy="29" r="1.8" fill="#FFF0E9"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Main Title & Subtitle -->
+        <h1 id="home-title" class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-cocoa tracking-tight mt-2">
+          a little place for you.
+        </h1>
+
+        <p id="home-subtitle" class="mt-4 max-w-xl mx-auto text-sm sm:text-base md:text-lg text-cocoa/85 leading-relaxed">
+          a tiny corner of the internet, made with lots of love. i put together a few little things for you, so take your time exploring, okay?
+        </p>
+
+        <!-- Primary CTA Button -->
+        <div class="mt-7 sm:mt-8">
+          <button
+            id="home-cta-btn"
+            onclick="navigateTo('game')"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-cherry hover:bg-raspberry text-white font-medium text-base sm:text-lg shadow-lg shadow-cherry/30 hover:shadow-xl hover:scale-[1.03] active:scale-[0.98] transition-all duration-200"
+          >
+            <span>come on in, love ♡</span>
+          </button>
+        </div>
+
+        <!-- Decorative Third Note -->
+        <div class="mt-5">
+          <span id="home-tag-3" class="inline-block font-hand text-lg sm:text-xl text-raspberry/90 rotate-1">
+            ✦ a little something, just because. ✦
+          </span>
+        </div>
+
+        <!-- Scrapbook Quick-Explore Cards -->
+        <div class="mt-9 pt-8 border-t border-dashed border-strawberry grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 text-left">
+          <button onclick="navigateTo('game')" class="group p-4 rounded-2xl bg-vanilla/80 hover:bg-white border border-strawberry/80 hover:border-cherry transition-all flex items-start gap-3.5 shadow-sm">
+            <span class="w-10 h-10 rounded-xl bg-cherry/15 text-cherry flex items-center justify-center text-lg shrink-0 group-hover:scale-110 transition-transform">🧺</span>
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-cherry">01 · mini game</span>
+              <h2 class="font-serif text-xl font-bold text-cocoa">catch my hearts</h2>
+              <p class="text-xs text-cocoa/75 mt-0.5">collect falling hearts & sweet little notes.</p>
+            </div>
+          </button>
+
+          <button onclick="navigateTo('letter')" class="group p-4 rounded-2xl bg-vanilla/80 hover:bg-white border border-strawberry/80 hover:border-cherry transition-all flex items-start gap-3.5 shadow-sm">
+            <span class="w-10 h-10 rounded-xl bg-bubblegum/20 text-raspberry flex items-center justify-center text-lg shrink-0 group-hover:scale-110 transition-transform">💌</span>
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-raspberry">02 · love letter</span>
+              <h2 class="font-serif text-xl font-bold text-cocoa">words from my heart</h2>
+              <p class="text-xs text-cocoa/75 mt-0.5">break the seal and read a letter just for you.</p>
+            </div>
+          </button>
+
+          <button onclick="navigateTo('openwhen')" class="group p-4 rounded-2xl bg-vanilla/80 hover:bg-white border border-strawberry/80 hover:border-cherry transition-all flex items-start gap-3.5 shadow-sm">
+            <span class="w-10 h-10 rounded-xl bg-peachy/60 text-cocoa flex items-center justify-center text-lg shrink-0 group-hover:scale-110 transition-transform">✉️</span>
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-cocoa/70">03 · 4 envelopes</span>
+              <h2 class="font-serif text-xl font-bold text-cocoa">open when...</h2>
+              <p class="text-xs text-cocoa/75 mt-0.5">little pockets of comfort for any mood.</p>
+            </div>
+          </button>
+
+          <button onclick="navigateTo('coupons')" class="group p-4 rounded-2xl bg-vanilla/80 hover:bg-white border border-strawberry/80 hover:border-cherry transition-all flex items-start gap-3.5 shadow-sm">
+            <span class="w-10 h-10 rounded-xl bg-strawberry/35 text-raspberry flex items-center justify-center text-lg shrink-0 group-hover:scale-110 transition-transform">🎟️</span>
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-raspberry">04 · 6 treats</span>
+              <h2 class="font-serif text-xl font-bold text-cocoa">love coupons</h2>
+              <p class="text-xs text-cocoa/75 mt-0.5">six little promises you can claim anytime.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         PAGE 02 — CATCH MY HEARTS (GAME)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+    <section id="page-game" class="page-section">
+      <!-- Back Button -->
+      <div class="mb-4">
+        <button onclick="navigateTo('home')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-cocoa/80 hover:text-cherry transition-colors px-3 py-1.5 rounded-full bg-creamcard/80 border border-strawberry/60">
+          <span>←</span>
+          <span class="back-btn-label">back to my little corner</span>
+        </button>
+      </div>
+
+      <div class="relative bg-creamcard rounded-[2rem] border-2 border-strawberry/70 shadow-scrapbook-lg p-5 sm:p-8">
+        <div class="washi-tape -top-3 left-1/2 -translate-x-1/2 rotate-1 rounded-sm"></div>
+
+        <!-- Game Header -->
+        <div class="text-center max-w-xl mx-auto">
+          <span class="font-mono text-xs uppercase tracking-widest text-cherry bg-cherry/10 px-3 py-1 rounded-full">mini game ♡</span>
+          <h1 id="game-title" class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-cocoa mt-2">
+            catch my hearts ♡
+          </h1>
+          <p id="game-intro" class="mt-2.5 text-xs sm:text-sm md:text-base text-cocoa/85 leading-relaxed">
+            hey you! i've got a little game for you. catch as many hearts as you can, and maybe you'll find a few things i've been wanting to tell you along the way.
+          </p>
+          <p id="game-instructions" class="mt-2 text-xs font-medium text-raspberry bg-strawberry/20 inline-block px-3.5 py-1.5 rounded-xl border border-strawberry/40">
+            move your little basket and catch the falling hearts. some are ordinary, some are a little more special. good luck, baby!
+          </p>
+        </div>
+
+        <!-- HUD: Score, Progress toward 20, Lives -->
+        <div class="mt-6 max-w-lg mx-auto bg-vanilla rounded-2xl p-3.5 sm:p-4 border border-strawberry/80 shadow-inner">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-mono mb-2">
+            <div class="flex items-center gap-2">
+              <span class="text-cocoa/70">hearts:</span>
+              <span id="game-score" class="text-lg sm:text-xl font-bold text-cherry">0</span>
+              <span class="text-cocoa/50">/ 20</span>
+            </div>
+            <div class="flex items-center gap-1" id="game-lives" title="chances left">
+              <!-- Populated by JS -->
+            </div>
+            <div class="text-right">
+              <span class="text-cocoa/60 text-[11px]">best: </span>
+              <span id="game-best" class="font-bold text-cocoa">0</span>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-3 bg-white rounded-full overflow-hidden border border-strawberry/60 p-0.5">
+            <div id="game-progress-bar" class="h-full bg-gradient-to-r from-bubblegum via-cherry to-raspberry rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <div class="flex justify-between items-center mt-1.5 text-[11px] font-mono text-cocoa/65">
+            <span>common (80%) · ✨ rare (20%)</span>
+            <span id="reward-badge-status">20 hearts = special surprise</span>
+          </div>
+        </div>
+
+        <!-- Latest Caught Affection Message Banner -->
+        <div class="mt-4 max-w-lg mx-auto min-h-[66px] flex items-center justify-center">
+          <div id="game-live-message" class="w-full rounded-2xl px-4 py-3 bg-white border-2 border-dashed border-strawberry text-center transition-all duration-300">
+            <p class="font-hand text-xl sm:text-2xl text-cocoa/75">catch a heart to see what i want to tell you... ♡</p>
+          </div>
+        </div>
+
+        <!-- Interactive Canvas Arena -->
+        <div class="mt-4 max-w-lg mx-auto relative rounded-3xl overflow-hidden border-2 border-cherry/40 bg-gradient-to-b from-[#FFF7F3] via-[#FFF0E9] to-[#FFE4DC] shadow-scrapbook h-[360px] sm:h-[400px] select-none">
+          <canvas id="game-canvas"></canvas>
+
+          <!-- Start / Game Over Overlay inside Arena -->
+          <div id="game-overlay" class="absolute inset-0 bg-vanilla/90 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-10">
+            <div class="text-4xl mb-2 animate-bounce">🧺💖</div>
+            <h2 id="game-overlay-title" class="font-serif text-2xl sm:text-3xl font-bold text-cocoa">
+              ready to catch some love?
+            </h2>
+            <p id="game-overlay-desc" class="mt-2 text-xs sm:text-sm text-cocoa/80 max-w-xs leading-relaxed">
+              drag your finger or move your mouse / arrow keys left & right to move the basket!
+            </p>
+            <button
+              id="game-start-btn"
+              onclick="startHeartGame()"
+              class="mt-5 px-6 py-3 rounded-full bg-cherry hover:bg-raspberry text-white font-medium text-sm sm:text-base shadow-md hover:scale-105 active:scale-95 transition-all"
+            >
+              start catching ♡
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Touch Arrow Buttons (Extra accessibility alongside drag & keyboard) -->
+        <div class="mt-3 max-w-lg mx-auto flex items-center justify-between gap-3 sm:hidden">
+          <button
+            id="btn-move-left"
+            class="flex-1 py-2.5 rounded-2xl bg-vanilla border border-strawberry active:bg-strawberry/40 text-cocoa font-mono text-sm font-medium select-none"
+          >
+            ◀ left
+          </button>
+          <button
+            id="btn-move-right"
+            class="flex-1 py-2.5 rounded-2xl bg-vanilla border border-strawberry active:bg-strawberry/40 text-cocoa font-mono text-sm font-medium select-none"
+          >
+            right ▶
+          </button>
+        </div>
+
+        <!-- Special 20-Point Reward Card (Hidden until unlocked) -->
+        <div id="game-reward-card" class="hidden mt-6 max-w-lg mx-auto rounded-2xl bg-gradient-to-br from-cherry to-raspberry text-white p-5 sm:p-6 shadow-scrapbook-lg text-center relative overflow-hidden">
+          <div class="text-xs font-mono uppercase tracking-widest text-peachy mb-1">✦ 20 hearts unlocked ✦</div>
+          <p id="game-reward-text" class="font-serif italic text-xl sm:text-2xl leading-relaxed">
+            "you've been collecting all these hearts, but somehow, you've had mine all along."
+          </p>
+          <div class="mt-2 font-hand text-xl text-peachy">forever yours ♡</div>
+        </div>
+
+        <!-- Caught Notes Scrapbook Log -->
+        <div class="mt-6 max-w-lg mx-auto">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-cocoa/70">notes you've caught (<span id="caught-count">0</span>)</h3>
+            <span class="text-[11px] font-hand text-base text-raspberry">✨ = rare golden heart</span>
+          </div>
+          <div id="caught-notes-list" class="max-h-40 overflow-y-auto space-y-1.5 pr-1">
+            <p class="text-xs text-cocoa/50 italic text-center py-3 bg-vanilla/60 rounded-xl border border-strawberry/40">
+              your caught affection notes will appear here...
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         PAGE 03 — LOVE LETTER
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+    <section id="page-letter" class="page-section">
+      <!-- Back Button -->
+      <div class="mb-4">
+        <button onclick="navigateTo('home')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-cocoa/80 hover:text-cherry transition-colors px-3 py-1.5 rounded-full bg-creamcard/80 border border-strawberry/60">
+          <span>←</span>
+          <span class="back-btn-label">back to my little corner</span>
+        </button>
+      </div>
+
+      <div class="text-center max-w-xl mx-auto mb-6">
+        <span class="font-mono text-xs uppercase tracking-widest text-raspberry bg-strawberry/30 px-3 py-1 rounded-full">for your eyes only ♡</span>
+        <h1 id="letter-page-title" class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-cocoa mt-2">
+          words i don't always know how to say
+        </h1>
+        <p id="letter-page-subtitle" class="mt-2 text-sm sm:text-base text-cocoa/80">
+          some things are easier to write than to say out loud.
+        </p>
+      </div>
+
+      <!-- Sealed Envelope State -->
+      <div id="main-envelope-stage" class="max-w-lg mx-auto my-6">
+        <div id="main-envelope-box" class="envelope-wrapper relative mx-auto w-full max-w-[420px] cursor-pointer group" onclick="openMainLoveLetter()">
+          <!-- Envelope Body -->
+          <div class="relative h-64 sm:h-72 rounded-3xl bg-gradient-to-b from-[#FFE6DC] to-[#FFD5C8] border-2 border-cherry/60 shadow-scrapbook-lg overflow-hidden flex flex-col items-center justify-end pb-7 px-6">
+            <!-- Top Flap Triangle -->
+            <div class="envelope-flap absolute top-0 left-0 right-0 h-36 sm:h-40 bg-[#FFC4BD] border-b-2 border-cherry/40 z-20" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+
+            <!-- Decorative Pocket Lines -->
+            <div class="absolute inset-0 pointer-events-none opacity-40" style="background: linear-gradient(32deg, transparent 48%, #F04458 49%, #F04458 50%, transparent 51%), linear-gradient(-32deg, transparent 48%, #F04458 49%, #F04458 50%, transparent 51%);"></div>
+
+            <!-- Wax Seal Button in Center -->
+            <div class="envelope-wax absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-16 h-16 rounded-full bg-cherry group-hover:bg-raspberry text-vanilla flex items-center justify-center shadow-lg border-4 border-strawberry/60 group-hover:scale-110 transition-all">
+              <span class="text-2xl">♡</span>
+            </div>
+
+            <!-- Bottom Label & Open Button -->
+            <div class="relative z-20 text-center">
+              <p class="font-hand text-xl text-cocoa mb-2">to my favorite person</p>
+              <button
+                type="button"
+                id="open-letter-btn"
+                class="px-6 py-2.5 rounded-full bg-cherry group-hover:bg-raspberry text-white font-medium text-sm shadow-md transition-all"
+              >
+                open your letter ♡
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Opened Scrapbook Letter Paper -->
+      <div id="main-letter-paper" class="hidden max-w-2xl mx-auto">
+        <div class="relative letter-paper rounded-[2rem] border-2 border-strawberry shadow-scrapbook-lg p-6 sm:p-10 md:p-12">
+          <!-- Washi Tapes -->
+          <div class="washi-tape -top-3 left-10 -rotate-3 rounded-sm"></div>
+          <div class="washi-tape washi-peachy -top-3 right-10 rotate-3 rounded-sm"></div>
+
+          <!-- Top Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-strawberry/60">
+            <span id="letter-kicker" class="font-mono text-xs uppercase tracking-widest text-cherry font-medium">
+              A LETTER FOR YOU
+            </span>
+            <button onclick="closeMainLoveLetter()" class="text-xs font-mono text-cocoa/60 hover:text-cherry underline">
+              fold envelope back
+            </button>
+          </div>
+
+          <h2 id="letter-salutation" class="font-serif text-3xl sm:text-4xl font-bold text-cocoa mt-6">
+            to my favorite person,
+          </h2>
+          <p id="letter-subintro" class="font-hand text-xl sm:text-2xl text-raspberry mt-1 mb-6">
+            a little something from my heart.
+          </p>
+
+          <!-- Paragraphs Container -->
+          <div id="letter-paragraphs" class="space-y-5 text-sm sm:text-base text-cocoa/90 leading-relaxed">
+            <!-- Populated from SITE_CONTENT -->
+          </div>
+
+          <!-- Handwritten Closing -->
+          <div class="mt-9 pt-6 border-t border-dashed border-strawberry flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p id="letter-closing" class="font-hand text-3xl sm:text-4xl text-cherry font-semibold">
+                with all my love, always. ♡
+              </p>
+            </div>
+            <!-- Cute Cherry Doodle -->
+            <div class="self-end opacity-85">
+              <svg width="44" height="44" viewBox="0 0 64 64" fill="none">
+                <path d="M24 44C24 26 34 14 46 12" stroke="#572B35" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M42 46C42 30 44 18 46 12" stroke="#572B35" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="22" cy="46" r="9" fill="#F04458"/>
+                <circle cx="41" cy="48" r="9" fill="#D92743"/>
+                <circle cx="19" cy="43" r="2.2" fill="#FFF0E9"/>
+                <circle cx="38" cy="45" r="2.2" fill="#FFF0E9"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         PAGE 04 — OPEN WHEN...
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+    <section id="page-openwhen" class="page-section">
+      <!-- Back Button -->
+      <div class="mb-4">
+        <button onclick="navigateTo('home')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-cocoa/80 hover:text-cherry transition-colors px-3 py-1.5 rounded-full bg-creamcard/80 border border-strawberry/60">
+          <span>←</span>
+          <span class="back-btn-label">back to my little corner</span>
+        </button>
+      </div>
+
+      <div class="text-center max-w-xl mx-auto mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-cherry bg-cherry/10 px-3 py-1 rounded-full">little pockets of love ♡</span>
+        <h1 id="openwhen-title" class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-cocoa mt-2">
+          for the days you need a little extra love
+        </h1>
+        <p id="openwhen-subtitle" class="mt-2 text-sm sm:text-base text-cocoa/80">
+          you don't have to find the right words. just pick an envelope.
+        </p>
+      </div>
+
+      <!-- 4 Interactive Envelopes Grid -->
+      <div id="openwhen-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 max-w-3xl mx-auto">
+        <!-- Populated dynamically from SITE_CONTENT.openWhen -->
+      </div>
+    </section>
+
+    <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         PAGE 05 — LOVE COUPONS
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+    <section id="page-coupons" class="page-section">
+      <!-- Back Button -->
+      <div class="mb-4">
+        <button onclick="navigateTo('home')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-cocoa/80 hover:text-cherry transition-colors px-3 py-1.5 rounded-full bg-creamcard/80 border border-strawberry/60">
+          <span>←</span>
+          <span class="back-btn-label">back to my little corner</span>
+        </button>
+      </div>
+
+      <div class="text-center max-w-xl mx-auto mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-raspberry bg-strawberry/30 px-3 py-1 rounded-full">redeemable anytime ♡</span>
+        <h1 id="coupons-title" class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-cocoa mt-2">
+          a few little things you can claim
+        </h1>
+        <p id="coupons-subtitle" class="mt-2 text-sm sm:text-base text-cocoa/80">
+          six little promises, saved just for you. redeem them whenever you feel like it.
+        </p>
+      </div>
+
+      <!-- 6 Coupons Grid -->
+      <div id="coupons-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 max-w-3xl mx-auto">
+        <!-- Populated dynamically from SITE_CONTENT.coupons -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="relative z-20 py-7 px-4 text-center">
+    <div class="inline-flex flex-col items-center gap-1.5">
+      <div class="flex items-center gap-2 text-strawberry text-xs">
+        <span>♡</span>
+        <span>🍒</span>
+        <span>♡</span>
+      </div>
+      <p id="footer-text" class="font-hand text-xl sm:text-2xl text-cocoa/80">
+        made with love, just for you.
+      </p>
+      <!-- Subtle discreet reset option for testing coupons -->
+      <button onclick="resetCouponsForTesting()" class="mt-1 text-[10px] font-mono text-cocoa/30 hover:text-cocoa/60 transition-colors">
+        reset coupon stamps
+      </button>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL: OPEN WHEN LETTER READER
+  ========================================================== -->
+  <div id="openwhen-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa/45 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg max-h-[88vh] overflow-y-auto letter-paper rounded-[2rem] border-2 border-cherry/60 shadow-2xl p-6 sm:p-9 toast-pop">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-strawberry/60">
+        <span id="ow-modal-badge" class="font-mono text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-cherry/15 text-cherry font-semibold">
+          COMFORT
+        </span>
+        <button onclick="closeOpenWhenModal()" class="w-8 h-8 rounded-full bg-vanilla hover:bg-strawberry/40 text-cocoa flex items-center justify-center font-bold transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <h2 id="ow-modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-cocoa mt-4">
+        Open when you're sad
+      </h2>
+
+      <div id="ow-modal-body" class="mt-4 space-y-4 text-sm sm:text-base text-cocoa/90 leading-relaxed whitespace-pre-line">
+        <!-- Letter text -->
+      </div>
+
+      <div class="mt-7 pt-4 border-t border-dashed border-strawberry flex justify-between items-center">
+        <span class="font-hand text-2xl text-cherry">always here for you ♡</span>
+        <button onclick="closeOpenWhenModal()" class="px-5 py-2 rounded-full bg-cherry hover:bg-raspberry text-white text-xs sm:text-sm font-medium transition-colors">
+          tuck back into envelope
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: COUPON CONFIRMATION POPUP
+  ========================================================== -->
+  <div id="coupon-confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa/45 backdrop-blur-sm">
+    <div class="relative w-full max-w-sm bg-creamcard rounded-[2rem] border-2 border-cherry shadow-2xl p-6 sm:p-7 text-center toast-pop">
+      <div class="w-14 h-14 mx-auto rounded-full bg-cherry/15 text-cherry flex items-center justify-center text-2xl mb-3">
+        🎟️
+      </div>
+      <span id="confirm-coupon-serial" class="font-mono text-xs text-raspberry uppercase tracking-wider">
+        COUPON NO. 001
+      </span>
+      <h3 id="confirm-coupon-title" class="font-serif text-2xl font-bold text-cocoa mt-1">
+        ONE EXTRA CLINGY DAY
+      </h3>
+      <p id="confirm-dialog-question" class="mt-3 text-sm sm:text-base text-cocoa/85">
+        are you sure you want to claim this little treat?
+      </p>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-2.5 justify-center">
+        <button
+          id="confirm-claim-btn"
+          onclick="confirmRedeemCoupon()"
+          class="px-5 py-2.5 rounded-full bg-cherry hover:bg-raspberry text-white font-medium text-sm shadow-md transition-all"
+        >
+          yes, claim it!
+        </button>
+        <button
+          onclick="closeCouponConfirmModal()"
+          class="px-5 py-2.5 rounded-full bg-vanilla hover:bg-strawberry/30 text-cocoa font-medium text-sm border border-strawberry transition-all"
+        >
+          not yet
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FLOATING GLOBAL TOAST MESSAGE
+  ========================================================== -->
+  <div id="global-toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-[90vw] sm:max-w-md px-5 py-3 rounded-full bg-cocoa text-vanilla shadow-xl border border-strawberry/50 text-xs sm:text-sm font-medium text-center">
+    <span id="global-toast-text">claimed! now come collect your affection ♡</span>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: EDITABLE CONTENT CONFIG & INTERACTIVE LOGIC
+  ========================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * EDITABLE WEBSITE CONTENT (SITE_CONTENT)
+     * You can easily edit any sentence, title, letter, or coupon below
+     * without changing any layout or code!
+     * =========================================================================
+     */
+    const SITE_CONTENT = {
+      shared: {
+        browserTitle: "a little place for you ♡",
+        loadingText: "preparing a little something...",
+        backButton: "back to my little corner",
+        footer: "made with love, just for you.",
+        musicPlayLabel: "play a little music ♡",
+        musicPauseLabel: "pause music ♪",
+        spotifyTrackId: "5mtTAScDytxMMqZj14NmlN"
+      },
+
+      home: {
+        title: "a little place for you.",
+        subtitle: "a tiny corner of the internet, made with lots of love. i put together a few little things for you, so take your time exploring, okay?",
+        ctaButton: "come on in, love ♡",
+        decorativeTags: [
+          "made with a little extra love.",
+          "you're always welcome here.",
+          "✦ a little something, just because. ✦"
+        ]
+      },
+
+      game: {
+        title: "catch my hearts ♡",
+        intro: "hey you! i've got a little game for you. catch as many hearts as you can, and maybe you'll find a few things i've been wanting to tell you along the way.",
+        instructions: "move your little basket and catch the falling hearts. some are ordinary, some are a little more special. good luck, baby!",
+        commonMessages: [
+          "there's my good boy.",
+          "look at you doing your best!",
+          "i'm so proud of you.",
+          "you make my days a little brighter.",
+          "sending you extra affection today.",
+          "don't forget to take care of yourself, okay?",
+          "that's my favorite person!",
+          "you deserve a peaceful day.",
+          "i'm lucky to have you.",
+          "here's a little reminder that you're loved.",
+          "you're doing better than you think.",
+          "i hope something makes you smile today."
+        ],
+        rareMessages: [
+          "you never have to prove your worth to me.",
+          "if i could choose again, i'd still choose you.",
+          "i hope life treats you as gently as you deserve.",
+          "you are loved for who you are, not just what you do.",
+          "even on your hardest days, you're still someone worth loving.",
+          "i wish you could see yourself through my eyes sometimes.",
+          "you don't have to earn the care you deserve.",
+          "i hope you never feel like you're too much to be loved."
+        ],
+        rewardScore: 20,
+        rewardMessage: "you've been collecting all these hearts, but somehow, you've had mine all along.",
+        gameOverMessage: "that's okay! you can always try again. these little hearts aren't going anywhere. ♡"
+      },
+
+      loveLetter: {
+        pageTitle: "words i don't always know how to say",
+        subtitle: "some things are easier to write than to say out loud.",
+        openButton: "open your letter ♡",
+        kicker: "A LETTER FOR YOU",
+        salutation: "to my favorite person,",
+        subIntro: "a little something from my heart.",
+        paragraphs: [
+          "i don't think i say this enough, but i'm genuinely grateful to have you in my life. sometimes i find myself appreciating even the smallest things about you, things you probably don't even realize i notice. even the simplest conversations with you can make an ordinary day feel a little less ordinary.",
+          "i hope you never feel like you have to question your worth around me. you don't have to prove that you're enough, you don't have to be perfect, and you don't have to hide the parts of yourself that you think are difficult to understand. i want you to know that you're allowed to be human, too. you deserve to be cared for just as much as you care for others.",
+          "i know life isn't always easy, and there might be days when everything feels a little too much. i wish i could remind you every single day that you deserve kindness, patience, and all the good things life has to offer. please don't be too hard on yourself, okay? i'm proud of you, even for the little things you might overlook.",
+          "i don't expect us to be perfect. i just want us to keep communicating, understanding each other, and growing together. i want to keep learning about you, discovering little things about you, and making more memories with you. and whenever things get difficult, i hope we can find our way back to understanding each other instead of giving up on each other.",
+          "thank you for letting me be part of your days. thank you for being yourself, for the little efforts you make, and for all the moments we've shared. i hope i can make you feel as appreciated as you make me feel.",
+          "and if there's one thing i really want you to remember, it's that you matter to me. not just because you're my person, but because of who you are.",
+          "i'm really, really glad it's you."
+        ],
+        closing: "with all my love, always. ♡"
+      },
+
+      openWhen: {
+        pageTitle: "for the days you need a little extra love",
+        subtitle: "you don't have to find the right words. just pick an envelope.",
+        envelopes: [
+          {
+            id: "sad",
+            title: "Open when you're sad",
+            badge: "COMFORT",
+            tint: "from-[#FFE7E3] to-[#FFD8D2]",
+            body: `hey, love.
+
+i don't know exactly what today has been like for you, but i hope you remember that you don't have to pretend everything is okay. you don't have to force yourself to smile or figure everything out right away.
+
+please give yourself some room to breathe. you deserve rest without feeling guilty about it, and you deserve kindness even when you're not having your best day.
+
+i might not always know the perfect thing to say, but i want to understand. you can tell me about the little things, the complicated things, or absolutely nothing at all.
+
+just remember that one difficult day doesn't define you. be gentle with yourself, okay? i'm rooting for you, always. ♡`
+          },
+          {
+            id: "miss",
+            title: "Open when you miss me",
+            badge: "AFFECTION",
+            tint: "from-[#FFF0E0] to-[#FFE2C4]",
+            body: `well, look who's missing me. :(
+
+i wish i could make the distance feel a little smaller right now. if i could, i'd probably spend this moment talking to you about random things until we forgot what we were even talking about.
+
+i hope you know that you're on my mind in the most ordinary moments, too. sometimes it's the smallest things that remind me of you, and suddenly i find myself wishing i could share that moment with you.
+
+until we get to spend more time together, here's a little reminder: you're loved, you're appreciated, and i'm very fond of you.
+
+now go get yourself some water and take care of yourself for me, alright? ♡`
+          },
+          {
+            id: "doubt",
+            title: "Open when you doubt yourself",
+            badge: "REASSURANCE",
+            tint: "from-[#FFE5EC] to-[#FFD2DF]",
+            body: `baby, i wish you wouldn't be so hard on yourself.
+
+i know you have moments when you question whether you're doing enough or whether you're good enough. but i hope you understand that your worth isn't something you need to keep proving.
+
+you are not only valuable on the days when you're productive, successful, or able to make everyone happy. you're still worthy of love and respect on the days when things don't go according to plan.
+
+i see so much more in you than the things you criticize about yourself. please don't let one mistake or one difficult moment make you forget all the good things about yourself.
+
+i'm proud of you. not because you have to be perfect, but because you're you. ♡`
+          },
+          {
+            id: "reminder",
+            title: "Open when you need a reminder",
+            badge: "APPRECIATION",
+            tint: "from-[#FFECE4] to-[#FFD9CA]",
+            body: `just in case nobody has reminded you lately:
+
+you're appreciated.
+
+your efforts matter, even when nobody notices them. your feelings matter, even when you struggle to explain them. and you deserve to be treated with care, even when you don't know how to ask for it.
+
+i hope you never mistake a difficult moment for a lack of worth. you have so many things about you that deserve to be appreciated.
+
+thank you for being here, for being yourself, and for letting me know you.
+
+and one more thing: someone is very, very happy to have you in their life. that someone is me. ♡`
+          }
+        ]
+      },
+
+      coupons: {
+        pageTitle: "a few little things you can claim",
+        subtitle: "six little promises, saved just for you. redeem them whenever you feel like it.",
+        confirmQuestion: "are you sure you want to claim this little treat?",
+        confirmButton: "yes, claim it!",
+        successToast: "claimed! now come collect your affection ♡",
+        items: [
+          {
+            id: "coupon-001",
+            serial: "COUPON NO. 001",
+            title: "ONE EXTRA CLINGY DAY",
+            description: "Valid for extra affection, attention, and all the clinginess you can get.",
+            tag: "REDEEMABLE ANYTIME ♡"
+          },
+          {
+            id: "coupon-002",
+            serial: "COUPON NO. 002",
+            title: "ONE YAP SESSION",
+            description: "you talk, i listen. tell me about your day, your thoughts, your random theories, anything.",
+            tag: "NO TOPIC IS TOO RANDOM."
+          },
+          {
+            id: "coupon-003",
+            serial: "COUPON NO. 003",
+            title: "ONE DATE PICKED BY YOU",
+            description: "you get to decide what we do together. your choice, your plans, your little day.",
+            tag: "YOUR DAY, YOUR RULES."
+          },
+          {
+            id: "coupon-004",
+            serial: "COUPON NO. 004",
+            title: "UNLIMITED REASSURANCE",
+            description: "for the moments you need a little reminder of how much you're appreciated. no silly questions.",
+            tag: "NO EXPIRATION DATE."
+          },
+          {
+            id: "coupon-005",
+            serial: "COUPON NO. 005",
+            title: "ONE SPOILING DAY",
+            description: "a day dedicated to making you feel appreciated, special, and a little extra loved.",
+            tag: "YOU DESERVE SOME EXTRA LOVE."
+          },
+          {
+            id: "coupon-006",
+            serial: "COUPON NO. 006",
+            title: "ONE SPECIAL SURPRISE",
+            description: "something unexpected, prepared with love. you'll just have to wait and see what it is.",
+            tag: "A LITTLE SECRET FROM ME ♡"
+          }
+        ]
+      }
+    };
+
+    /**
+     * =========================================================================
+     * INITIALIZATION & CONTENT HYDRATION
+     * =========================================================================
+     */
+    const STORAGE_KEYS = {
+      COUPONS: 'alpfy_redeemed_coupons_v1',
+      HIGH_SCORE: 'alpfy_game_highscore_v1',
+      REWARD_UNLOCKED: 'alpfy_game_reward_v1'
+    };
+
+    let isMusicOpen = false;
+    let spotifyLoaded = false;
+    let pendingCouponId = null;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      hydrateSiteContent();
+      spawnBackgroundFloaters();
+      renderOpenWhenEnvelopes();
+      renderCoupons();
+      initGameCanvas();
+
+      // Fade out loading screen smoothly
+      setTimeout(() => {
+        const loader = document.getElementById('loading-overlay');
+        if (loader) {
+          loader.style.opacity = '0';
+          setTimeout(() => loader.style.display = 'none', 700);
+        }
+      }, 950);
+    });
+
+    function hydrateSiteContent() {
+      document.title = SITE_CONTENT.shared.browserTitle;
+      document.getElementById('loading-text').textContent = SITE_CONTENT.shared.loadingText;
+      document.getElementById('footer-text').textContent = SITE_CONTENT.shared.footer;
+      document.getElementById('music-btn-label').textContent = SITE_CONTENT.shared.musicPlayLabel;
+
+      document.querySelectorAll('.back-btn-label').forEach(el => {
+        el.textContent = SITE_CONTENT.shared.backButton;
+      });
+
+      // Home
+      document.getElementById('home-title').textContent = SITE_CONTENT.home.title;
+      document.getElementById('home-subtitle').textContent = SITE_CONTENT.home.subtitle;
+      document.querySelector('#home-cta-btn span').textContent = SITE_CONTENT.home.ctaButton;
+      if (SITE_CONTENT.home.decorativeTags[0]) document.getElementById('home-tag-1').textContent = SITE_CONTENT.home.decorativeTags[0];
+      if (SITE_CONTENT.home.decorativeTags[1]) document.getElementById('home-tag-2').textContent = SITE_CONTENT.home.decorativeTags[1];
+      if (SITE_CONTENT.home.decorativeTags[2]) document.getElementById('home-tag-3').textContent = SITE_CONTENT.home.decorativeTags[2];
+
+      // Game
+      document.getElementById('game-title').textContent = SITE_CONTENT.game.title;
+      document.getElementById('game-intro').textContent = SITE_CONTENT.game.intro;
+      document.getElementById('game-instructions').textContent = SITE_CONTENT.game.instructions;
+      document.getElementById('game-reward-text').textContent = `"${SITE_CONTENT.game.rewardMessage}"`;
+
+      // Love Letter
+      document.getElementById('letter-page-title').textContent = SITE_CONTENT.loveLetter.pageTitle;
+      document.getElementById('letter-page-subtitle').textContent = SITE_CONTENT.loveLetter.subtitle;
+      document.getElementById('open-letter-btn').textContent = SITE_CONTENT.loveLetter.openButton;
+      document.getElementById('letter-kicker').textContent = SITE_CONTENT.loveLetter.kicker;
+      document.getElementById('letter-salutation').textContent = SITE_CONTENT.loveLetter.salutation;
+      document.getElementById('letter-subintro').textContent = SITE_CONTENT.loveLetter.subIntro;
+      document.getElementById('letter-closing').textContent = SITE_CONTENT.loveLetter.closing;
+
+      const paraContainer = document.getElementById('letter-paragraphs');
+      paraContainer.innerHTML = SITE_CONTENT.loveLetter.paragraphs
+        .map(p => `<p>${p}</p>`)
+        .join('');
+
+      // Open When
+      document.getElementById('openwhen-title').textContent = SITE_CONTENT.openWhen.pageTitle;
+      document.getElementById('openwhen-subtitle').textContent = SITE_CONTENT.openWhen.subtitle;
+
+      // Coupons
+      document.getElementById('coupons-title').textContent = SITE_CONTENT.coupons.pageTitle;
+      document.getElementById('coupons-subtitle').textContent = SITE_CONTENT.coupons.subtitle;
+      document.getElementById('confirm-dialog-question').textContent = SITE_CONTENT.coupons.confirmQuestion;
+      document.getElementById('confirm-claim-btn').textContent = SITE_CONTENT.coupons.confirmButton;
+    }
+
+    /**
+     * =========================================================================
+     * FLOATING BACKGROUND HEARTS & CHERRIES
+     * =========================================================================
+     */
+    function spawnBackgroundFloaters() {
+      const container = document.getElementById('floating-bg-container');
+      const icons = ['♡', '♥', '🍒', '✦'];
+      const colors = ['#F04458', '#FF7885', '#FFB6B9', '#D92743'];
+
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement('div');
+        el.className = 'bg-floater select-none';
+        el.textContent = icons[i % icons.length];
+        el.style.left = `${(i * 7.2) % 96}%`;
+        el.style.fontSize = `${14 + (i % 4) * 5}px`;
+        el.style.color = colors[i % colors.length];
+        el.style.animationDuration = `${14 + (i % 7) * 3}s`;
+        el.style.animationDelay = `${-(i * 1.8)}s`;
+        container.appendChild(el);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * NAVIGATION (SINGLE-PAGE SWITCHING)
+     * =========================================================================
+     */
+    function navigateTo(pageId) {
+      // Hide all pages
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+
+      // Show selected page
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      // Update active pill in navbar
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const isTarget = btn.getAttribute('data-nav') === pageId;
+        if (isTarget) {
+          btn.classList.add('bg-cherry', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-cocoa', 'hover:bg-strawberry/25');
+        } else {
+          btn.classList.remove('bg-cherry', 'text-white', 'shadow-sm');
+          btn.classList.add('text-cocoa', 'hover:bg-strawberry/25');
+        }
+      });
+
+      // Resize game canvas if entering game page
+      if (pageId === 'game') {
+        setTimeout(resizeGameCanvas, 40);
+      } else {
+        // Pause game loop softly when leaving game page so it doesn't lose lives in background
+        if (gameState.isRunning) {
+          gameState.isPaused = true;
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * =========================================================================
+     * TOP-LEFT MUSIC TOGGLE (SPOTIFY EMBED - STARTS ONLY WHEN CLICKED)
+     * =========================================================================
+     */
+    function toggleMusicPlayer() {
+      const drawer = document.getElementById('spotify-drawer');
+      const label = document.getElementById('music-btn-label');
+      const icon = document.getElementById('music-icon');
+      const slot = document.getElementById('spotify-embed-slot');
+
+      isMusicOpen = !isMusicOpen;
+
+      if (isMusicOpen) {
+        drawer.classList.remove('hidden');
+        label.textContent = SITE_CONTENT.shared.musicPauseLabel;
+        icon.classList.add('animate-spin');
+        icon.style.animationDuration = '5s';
+
+        // Lazy-load Spotify iframe ONLY after visitor clicks to play
+        if (!spotifyLoaded) {
+          const trackId = SITE_CONTENT.shared.spotifyTrackId;
+          slot.innerHTML = `
+            <iframe
+              style="border-radius:12px"
+              src="https://open.spotify.com/embed/track/${trackId}?utm_source=generator&theme=0"
+              width="100%"
+              height="80"
+              frameBorder="0"
+              allowfullscreen=""
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy">
+            </iframe>
+          `;
+          spotifyLoaded = true;
+        }
+      } else {
+        drawer.classList.add('hidden');
+        label.textContent = SITE_CONTENT.shared.musicPlayLabel;
+        icon.classList.remove('animate-spin');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * PAGE 03: LOVE LETTER ENVELOPE ANIMATION
+     * =========================================================================
+     */
+    function openMainLoveLetter() {
+      const wrapper = document.getElementById('main-envelope-box');
+      const stage = document.getElementById('main-envelope-stage');
+      const paper = document.getElementById('main-letter-paper');
+
+      wrapper.classList.add('is-open');
+
+      setTimeout(() => {
+        stage.classList.add('hidden');
+        paper.classList.remove('hidden');
+        paper.classList.add('toast-pop');
+      }, 620);
+    }
+
+    function closeMainLoveLetter() {
+      const wrapper = document.getElementById('main-envelope-box');
+      const stage = document.getElementById('main-envelope-stage');
+      const paper = document.getElementById('main-letter-paper');
+
+      paper.classList.add('hidden');
+      wrapper.classList.remove('is-open');
+      stage.classList.remove('hidden');
+    }
+
+    /**
+     * =========================================================================
+     * PAGE 04: OPEN WHEN ENVELOPES
+     * =========================================================================
+     */
+    function renderOpenWhenEnvelopes() {
+      const grid = document.getElementById('openwhen-grid');
+      grid.innerHTML = SITE_CONTENT.openWhen.envelopes.map((env, idx) => `
+        <div
+          id="ow-card-${env.id}"
+          onclick="openWhenEnvelope('${env.id}')"
+          class="envelope-wrapper group cursor-pointer bg-creamcard rounded-3xl border-2 border-strawberry/75 hover:border-cherry shadow-scrapbook hover:shadow-scrapbook-lg p-5 sm:p-6 transition-all duration-300 relative overflow-hidden"
+        >
+          <!-- Decorative Envelope Flap Top -->
+          <div class="envelope-flap absolute top-0 left-0 right-0 h-16 bg-gradient-to-b ${env.tint} border-b border-strawberry/60 z-10" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+
+          <!-- Wax Heart Seal -->
+          <div class="envelope-wax relative z-20 w-10 h-10 mx-auto mt-6 mb-3 rounded-full bg-cherry group-hover:bg-raspberry text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+            <span class="text-sm">♡</span>
+          </div>
+
+          <div class="text-center relative z-20">
+            <span class="inline-block font-mono text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-vanilla border border-strawberry text-raspberry font-medium">
+              ${env.badge}
+            </span>
+            <h2 class="font-serif text-2xl font-bold text-cocoa mt-2 group-hover:text-cherry transition-colors">
+              ${env.title}
+            </h2>
+            <p class="font-hand text-lg text-cocoa/65 mt-1">
+              tap to break the seal ✉️
+            </p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openWhenEnvelope(id) {
+      const env = SITE_CONTENT.openWhen.envelopes.find(e => e.id === id);
+      if (!env) return;
+
+      const card = document.getElementById(`ow-card-${id}`);
+      if (card) card.classList.add('is-open');
+
+      setTimeout(() => {
+        document.getElementById('ow-modal-badge').textContent = env.badge;
+        document.getElementById('ow-modal-title').textContent = env.title;
+        document.getElementById('ow-modal-body').textContent = env.body;
+
+        const modal = document.getElementById('openwhen-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }, 320);
+    }
+
+    function closeOpenWhenModal() {
+      const modal = document.getElementById('openwhen-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+
+      document.querySelectorAll('#openwhen-grid .envelope-wrapper').forEach(el => {
+        el.classList.remove('is-open');
+      });
+    }
+
+    /**
+     * =========================================================================
+     * PAGE 05: LOVE COUPONS (PERSISTED IN LOCALSTORAGE)
+     * =========================================================================
+     */
+    function getRedeemedCoupons() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.COUPONS);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveRedeemedCoupons(list) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.COUPONS, JSON.stringify(list));
+      } catch (e) {
+        // Ignore storage quota issues
+      }
+    }
+
+    function renderCoupons() {
+      const grid = document.getElementById('coupons-grid');
+      const redeemed = getRedeemedCoupons();
+
+      grid.innerHTML = SITE_CONTENT.coupons.items.map(coupon => {
+        const isRedeemed = redeemed.includes(coupon.id);
+        return `
+          <div class="coupon-ticket ${isRedeemed ? 'is-redeemed opacity-90' : ''} rounded-3xl p-5 sm:p-6 shadow-scrapbook flex flex-col justify-between overflow-hidden">
+            <!-- Redeemed Stamp Overlay -->
+            ${isRedeemed ? `
+              <div class="redeemed-stamp absolute top-5 right-4 z-20 px-3 py-1 rounded-md font-mono text-xs sm:text-sm font-bold uppercase pointer-events-none select-none">
+                REDEEMED ♡
+              </div>
+            ` : ''}
+
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs text-cherry font-medium tracking-wider">${coupon.serial}</span>
+                <span class="text-sm">🍒</span>
+              </div>
+
+              <h2 class="font-serif text-2xl font-bold text-cocoa mt-2 pr-14">
+                ${coupon.title}
+              </h2>
+
+              <p class="mt-2 text-xs sm:text-sm text-cocoa/80 leading-relaxed">
+                ${coupon.description}
+              </p>
+            </div>
+
+            <div class="coupon-divider mt-5 pt-4 flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-cocoa/65">
+                ${coupon.tag}
+              </span>
+
+              ${isRedeemed ? `
+                <span class="px-4 py-1.5 rounded-full bg-strawberry/30 text-raspberry font-mono text-xs font-medium">
+                  claimed ✓
+                </span>
+              ` : `
+                <button
+                  onclick="promptRedeemCoupon('${coupon.id}')"
+                  class="px-4 py-2 rounded-full bg-cherry hover:bg-raspberry text-white font-medium text-xs shadow-sm hover:scale-105 active:scale-95 transition-all shrink-0"
+                >
+                  redeem ♡
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function promptRedeemCoupon(couponId) {
+      const coupon = SITE_CONTENT.coupons.items.find(c => c.id === couponId);
+      if (!coupon) return;
+
+      pendingCouponId = couponId;
+      document.getElementById('confirm-coupon-serial').textContent = coupon.serial;
+      document.getElementById('confirm-coupon-title').textContent = coupon.title;
+
+      const modal = document.getElementById('coupon-confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCouponConfirmModal() {
+      pendingCouponId = null;
+      const modal = document.getElementById('coupon-confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmRedeemCoupon() {
+      if (!pendingCouponId) return;
+      const redeemed = getRedeemedCoupons();
+      if (!redeemed.includes(pendingCouponId)) {
+        redeemed.push(pendingCouponId);
+        saveRedeemedCoupons(redeemed);
+      }
+
+      closeCouponConfirmModal();
+      renderCoupons();
+      showGlobalToast(SITE_CONTENT.coupons.successToast);
+    }
+
+    function resetCouponsForTesting() {
+      localStorage.removeItem(STORAGE_KEYS.COUPONS);
+      renderCoupons();
+      showGlobalToast("coupons refreshed ♡");
+    }
+
+    let toastTimeout = null;
+    function showGlobalToast(message) {
+      const toast = document.getElementById('global-toast');
+      const text = document.getElementById('global-toast-text');
+      text.textContent = message;
+
+      toast.classList.remove('hidden');
+      toast.classList.add('toast-pop');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3400);
+    }
+
+    /**
+     * =========================================================================
+     * PAGE 02: CATCH MY HEARTS (HTML5 CANVAS MINI-GAME)
+     * - 80% Common Hearts (12 sweet messages)
+     * - 20% Rare Golden Sparkling Hearts (8 deep reassurance messages)
+     * - 20 Hearts unlocks special reward card
+     * - Keyboard + Touch Drag + Mouse + Mobile Buttons
+     * =========================================================================
+     */
+    const gameState = {
+      canvas: null,
+      ctx: null,
+      width: 400,
+      height: 380,
+      isRunning: false,
+      isPaused: false,
+      score: 0,
+      bestScore: 0,
+      lives: 5,
+      maxLives: 5,
+      rewardShown: false,
+      basket: {
+        x: 200,
+        y: 335,
+        width: 74,
+        height: 36,
+        vx: 0,
+        speed: 7
+      },
+      hearts: [],
+      particles: [],
+      floatingPopups: [],
+      spawnTimer: 0,
+      spawnInterval: 62, // frames
+      keys: { left: false, right: false },
+      caughtLog: []
+    };
+
+    function initGameCanvas() {
+      gameState.canvas = document.getElementById('game-canvas');
+      gameState.ctx = gameState.canvas.getContext('2d');
+
+      // Load saved best score & reward state
+      try {
+        const savedBest = parseInt(localStorage.getItem(STORAGE_KEYS.HIGH_SCORE) || '0', 10);
+        gameState.bestScore = isNaN(savedBest) ? 0 : savedBest;
+        document.getElementById('game-best').textContent = gameState.bestScore;
+
+        if (localStorage.getItem(STORAGE_KEYS.REWARD_UNLOCKED) === 'true') {
+          gameState.rewardShown = true;
+          document.getElementById('game-reward-card').classList.remove('hidden');
+          document.getElementById('reward-badge-status').textContent = '✨ special surprise unlocked!';
+        }
+      } catch (e) {}
+
+      updateLivesUI();
+      resizeGameCanvas();
+      window.addEventListener('resize', resizeGameCanvas);
+
+      // Keyboard Controls
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') gameState.keys.left = true;
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') gameState.keys.right = true;
+      });
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') gameState.keys.left = false;
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') gameState.keys.right = false;
+      });
+
+      // Touch & Mouse Drag on Canvas
+      const moveBasketToClientX = (clientX) => {
+        const rect = gameState.canvas.getBoundingClientRect();
+        const relX = clientX - rect.left;
+        const halfW = gameState.basket.width / 2;
+        gameState.basket.x = Math.max(halfW, Math.min(gameState.width - halfW, relX));
+      };
+
+      gameState.canvas.addEventListener('mousemove', (e) => {
+        if (!gameState.isRunning) return;
+        moveBasketToClientX(e.clientX);
+      });
+
+      gameState.canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) {
+          moveBasketToClientX(e.touches[0].clientX);
+        }
+      }, { passive: true });
+
+      gameState.canvas.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          moveBasketToClientX(e.touches[0].clientX);
+        }
+      }, { passive: true });
+
+      // Mobile Hold Buttons
+      const btnLeft = document.getElementById('btn-move-left');
+      const btnRight = document.getElementById('btn-move-right');
+
+      const bindHold = (btn, dir) => {
+        btn.addEventListener('touchstart', (e) => { e.preventDefault(); gameState.keys[dir] = true; });
+        btn.addEventListener('touchend', () => { gameState.keys[dir] = false; });
+        btn.addEventListener('mousedown', () => { gameState.keys[dir] = true; });
+        btn.addEventListener('mouseup', () => { gameState.keys[dir] = false; });
+        btn.addEventListener('mouseleave', () => { gameState.keys[dir] = false; });
+      };
+      bindHold(btnLeft, 'left');
+      bindHold(btnRight, 'right');
+
+      requestAnimationFrame(gameLoop);
+    }
+
+    function resizeGameCanvas() {
+      if (!gameState.canvas) return;
+      const parent = gameState.canvas.parentElement;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = parent.getBoundingClientRect();
+
+      gameState.width = rect.width || 400;
+      gameState.height = rect.height || 380;
+
+      gameState.canvas.width = gameState.width * dpr;
+      gameState.canvas.height = gameState.height * dpr;
+      gameState.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      gameState.basket.y = gameState.height - 42;
+      gameState.basket.x = Math.max(40, Math.min(gameState.width - 40, gameState.basket.x));
+    }
+
+    function startHeartGame() {
+      resizeGameCanvas();
+      gameState.score = 0;
+      gameState.lives = gameState.maxLives;
+      gameState.hearts = [];
+      gameState.particles = [];
+      gameState.floatingPopups = [];
+      gameState.spawnTimer = 0;
+      gameState.isRunning = true;
+      gameState.isPaused = false;
+      gameState.basket.x = gameState.width / 2;
+
+      document.getElementById('game-score').textContent = '0';
+      document.getElementById('game-progress-bar').style.width = '0%';
+      updateLivesUI();
+
+      document.getElementById('game-overlay').classList.add('hidden');
+      document.getElementById('game-live-message').innerHTML = `
+        <p class="font-hand text-xl sm:text-2xl text-cocoa/75">here come the hearts! catch them, baby ♡</p>
+      `;
+    }
+
+    function updateLivesUI() {
+      const container = document.getElementById('game-lives');
+      let html = '';
+      for (let i = 0; i < gameState.maxLives; i++) {
+        if (i < gameState.lives) {
+          html += `<span class="text-cherry text-sm">♥</span>`;
+        } else {
+          html += `<span class="text-strawberry/50 text-sm">♡</span>`;
+        }
+      }
+      container.innerHTML = html;
+    }
+
+    function spawnFallingHeart() {
+      // 80% common, 20% rare
+      const isRare = Math.random() < 0.20;
+      const margin = 28;
+      const x = margin + Math.random() * (gameState.width - margin * 2);
+      const baseSpeed = 2.1 + Math.min(gameState.score * 0.055, 2.2);
+
+      gameState.hearts.push({
+        x,
+        y: -24,
+        size: isRare ? 19 : 16,
+        vy: isRare ? baseSpeed * 1.12 : baseSpeed + Math.random() * 0.7,
+        wobbleOffset: Math.random() * Math.PI * 2,
+        wobbleSpeed: 0.04 + Math.random() * 0.02,
+        isRare,
+        sparklePhase: 0
+      });
+    }
+
+    function createCatchParticles(x, y, isRare) {
+      const count = isRare ? 18 : 9;
+      const palette = isRare
+        ? ['#FFDAA8', '#FFB703', '#F04458', '#FFF8F4']
+        : ['#F04458', '#FF7885', '#FFB6B9'];
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const speed = (isRare ? 2.5 : 1.6) + Math.random() * 2.5;
+        gameState.particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1,
+          life: 1,
+          decay: 0.028 + Math.random() * 0.02,
+          size: isRare ? 4 : 3,
+          color: palette[i % palette.length],
+          isStar: isRare && i % 2 === 0
+        });
+      }
+    }
+
+    function handleHeartCaught(heart) {
+      gameState.score += 1;
+      document.getElementById('game-score').textContent = gameState.score;
+
+      // Update best score
+      if (gameState.score > gameState.bestScore) {
+        gameState.bestScore = gameState.score;
+        document.getElementById('game-best').textContent = gameState.bestScore;
+        try {
+          localStorage.setItem(STORAGE_KEYS.HIGH_SCORE, String(gameState.bestScore));
+        } catch (e) {}
+      }
+
+      // Update progress bar toward 20
+      const pct = Math.min((gameState.score / SITE_CONTENT.game.rewardScore) * 100, 100);
+      document.getElementById('game-progress-bar').style.width = `${pct}%`;
+
+      // Pick random message
+      const pool = heart.isRare ? SITE_CONTENT.game.rareMessages : SITE_CONTENT.game.commonMessages;
+      const msg = pool[Math.floor(Math.random() * pool.length)];
+
+      // Update live message banner
+      const banner = document.getElementById('game-live-message');
+      if (heart.isRare) {
+        banner.className = "w-full rounded-2xl px-4 py-3 bg-gradient-to-r from-[#FFF4E0] via-[#FFE8C8] to-[#FFF4E0] border-2 border-cherry text-center shadow-sm transition-all duration-300";
+        banner.innerHTML = `
+          <span class="inline-block font-mono text-[10px] uppercase tracking-widest text-raspberry mb-0.5">✨ rare heart message ✨</span>
+          <p class="font-hand text-xl sm:text-2xl text-cocoa font-bold">"${msg}"</p>
+        `;
+      } else {
+        banner.className = "w-full rounded-2xl px-4 py-3 bg-white border-2 border-dashed border-strawberry text-center transition-all duration-300";
+        banner.innerHTML = `
+          <p class="font-hand text-xl sm:text-2xl text-cherry font-semibold">"${msg}"</p>
+        `;
+      }
+
+      // Add to caught notes log
+      gameState.caughtLog.unshift({ text: msg, isRare: heart.isRare });
+      renderCaughtNotesLog();
+
+      // Floating +1 popup on canvas
+      gameState.floatingPopups.push({
+        x: heart.x,
+        y: heart.y - 10,
+        text: heart.isRare ? '✨ +1' : '+1 ♡',
+        color: heart.isRare ? '#D92743' : '#F04458',
+        life: 1
+      });
+
+      createCatchParticles(heart.x, heart.y, heart.isRare);
+
+      // Unlock 20-point special reward!
+      if (gameState.score >= SITE_CONTENT.game.rewardScore && !gameState.rewardShown) {
+        gameState.rewardShown = true;
+        try {
+          localStorage.setItem(STORAGE_KEYS.REWARD_UNLOCKED, 'true');
+        } catch (e) {}
+        document.getElementById('game-reward-card').classList.remove('hidden');
+        document.getElementById('game-reward-card').classList.add('toast-pop');
+        document.getElementById('reward-badge-status').textContent = '✨ special surprise unlocked!';
+        showGlobalToast("20 hearts! you unlocked a special message below ♡");
+      }
+    }
+
+    function renderCaughtNotesLog() {
+      const list = document.getElementById('caught-notes-list');
+      document.getElementById('caught-count').textContent = gameState.caughtLog.length;
+
+      list.innerHTML = gameState.caughtLog.slice(0, 25).map(item => `
+        <div class="px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center justify-between gap-2 ${
+          item.isRare
+            ? 'bg-peachy/55 border border-cherry/40 text-cocoa font-medium'
+            : 'bg-vanilla/80 border border-strawberry/50 text-cocoa/90'
+        }">
+          <span>${item.isRare ? '✨' : '♡'} ${item.text}</span>
+          ${item.isRare ? '<span class="font-mono text-[10px] text-raspberry uppercase shrink-0">rare</span>' : ''}
+        </div>
+      `).join('');
+    }
+
+    function triggerGameOver() {
+      gameState.isRunning = false;
+      const overlay = document.getElementById('game-overlay');
+      document.getElementById('game-overlay-title').textContent = `you caught ${gameState.score} hearts!`;
+      document.getElementById('game-overlay-desc').textContent = SITE_CONTENT.game.gameOverMessage;
+      document.getElementById('game-start-btn').textContent = 'play again ♡';
+      overlay.classList.remove('hidden');
+    }
+
+    function drawHeartShape(ctx, x, y, size, fill, stroke, isRare) {
+      ctx.save();
+      ctx.translate(x, y);
+
+      if (isRare) {
+        ctx.shadowColor = 'rgba(255, 190, 85, 0.85)';
+        ctx.shadowBlur = 14;
+      }
+
+      ctx.beginPath();
+      const topCurveHeight = size * 0.3;
+      ctx.moveTo(0, topCurveHeight);
+      ctx.bezierCurveTo(0, 0, -size, 0, -size, topCurveHeight);
+      ctx.bezierCurveTo(-size, (size + topCurveHeight) / 1.5, 0, size * 1.15, 0, size * 1.45);
+      ctx.bezierCurveTo(0, size * 1.15, size, (size + topCurveHeight) / 1.5, size, topCurveHeight);
+      ctx.bezierCurveTo(size, 0, 0, 0, 0, topCurveHeight);
+      ctx.closePath();
+
+      ctx.fillStyle = fill;
+      ctx.fill();
+
+      if (stroke) {
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = stroke;
+        ctx.stroke();
+      }
+
+      // Cute glossy highlight dot
+      ctx.shadowBlur = 0;
+      ctx.beginPath();
+      ctx.arc(-size * 0.42, topCurveHeight * 1.15, size * 0.14, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+      ctx.fill();
+
+      // Sparkles around rare hearts
+      if (isRare) {
+        const t = Date.now() * 0.006;
+        const offsets = [
+          { dx: -size * 1.15, dy: -size * 0.1 },
+          { dx: size * 1.15, dy: size * 0.2 },
+          { dx: 0, dy: -size * 0.55 }
+        ];
+        ctx.fillStyle = '#FFFDF7';
+        offsets.forEach((off, idx) => {
+          const r = 1.5 + Math.sin(t + idx * 2) * 1.2;
+          if (r > 0.3) {
+            ctx.beginPath();
+            ctx.arc(off.dx, off.dy, r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+      }
+
+      ctx.restore();
+    }
+
+    function drawBasket(ctx, b) {
+      ctx.save();
+      ctx.translate(b.x, b.y);
+
+      const hw = b.width / 2;
+      const hh = b.height / 2;
+
+      // Basket Body (Trapezoid with rounded corners)
+      ctx.beginPath();
+      ctx.moveTo(-hw, -hh + 4);
+      ctx.lineTo(hw, -hh + 4);
+      ctx.lineTo(hw - 10, hh);
+      ctx.lineTo(-hw + 10, hh);
+      ctx.closePath();
+
+      ctx.fillStyle = '#FFDAA8';
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#572B35';
+      ctx.stroke();
+
+      // Woven crosshatch stripes
+      ctx.strokeStyle = 'rgba(87, 43, 53, 0.22)';
+      ctx.lineWidth = 1.5;
+      for (let sx = -hw + 14; sx <= hw - 14; sx += 12) {
+        ctx.beginPath();
+        ctx.moveTo(sx, -hh + 6);
+        ctx.lineTo(sx * 0.82, hh - 2);
+        ctx.stroke();
+      }
+
+      // Cute Strawberry/Cherry Rim
+      ctx.beginPath();
+      ctx.roundRect(-hw - 3, -hh, b.width + 6, 9, 5);
+      ctx.fillStyle = '#F04458';
+      ctx.fill();
+      ctx.strokeStyle = '#572B35';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Little Heart Emblem on Center of Basket
+      drawHeartShape(ctx, 0, -2, 6.5, '#D92743', '#FFF0E9', false);
+
+      ctx.restore();
+    }
+
+    function gameLoop() {
+      const ctx = gameState.ctx;
+      if (ctx) {
+        ctx.clearRect(0, 0, gameState.width, gameState.height);
+
+        // Subtle decorative background dots inside arena
+        ctx.fillStyle = 'rgba(255, 182, 185, 0.22)';
+        for (let gx = 24; gx < gameState.width; gx += 44) {
+          for (let gy = 24; gy < gameState.height; gy += 44) {
+            ctx.beginPath();
+            ctx.arc(gx, gy, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        if (gameState.isRunning && !gameState.isPaused) {
+          // Move basket via keys
+          if (gameState.keys.left) {
+            gameState.basket.x -= gameState.basket.speed;
+          }
+          if (gameState.keys.right) {
+            gameState.basket.x += gameState.basket.speed;
+          }
+          const halfW = gameState.basket.width / 2;
+          gameState.basket.x = Math.max(halfW, Math.min(gameState.width - halfW, gameState.basket.x));
+
+          // Spawn hearts
+          gameState.spawnTimer++;
+          const dynamicInterval = Math.max(34, gameState.spawnInterval - Math.floor(gameState.score * 0.7));
+          if (gameState.spawnTimer >= dynamicInterval) {
+            spawnFallingHeart();
+            gameState.spawnTimer = 0;
+          }
+
+          // Update & check collisions for falling hearts
+          for (let i = gameState.hearts.length - 1; i >= 0; i--) {
+            const h = gameState.hearts[i];
+            h.y += h.vy;
+            h.wobbleOffset += h.wobbleSpeed;
+            const drawX = h.x + Math.sin(h.wobbleOffset) * 8;
+
+            // Check catch collision with basket
+            const dx = Math.abs(drawX - gameState.basket.x);
+            const dy = Math.abs(h.y - gameState.basket.y);
+            if (dx < (gameState.basket.width * 0.52 + h.size * 0.5) && dy < (gameState.basket.height * 0.65)) {
+              h.x = drawX;
+              handleHeartCaught(h);
+              gameState.hearts.splice(i, 1);
+              continue;
+            }
+
+            // Check missed heart
+            if (h.y - h.size > gameState.height) {
+              gameState.hearts.splice(i, 1);
+              gameState.lives -= 1;
+              updateLivesUI();
+              if (gameState.lives <= 0) {
+                triggerGameOver();
+                break;
+              }
+              continue;
+            }
+
+            // Render heart
+            if (h.isRare) {
+              drawHeartShape(ctx, drawX, h.y, h.size, '#FFD166', '#D92743', true);
+            } else {
+              drawHeartShape(ctx, drawX, h.y, h.size, '#F04458', '#FFF0E9', false);
+            }
+          }
+        }
+
+        // Render particles
+        for (let i = gameState.particles.length - 1; i >= 0; i--) {
+          const p = gameState.particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.08;
+          p.life -= p.decay;
+
+          if (p.life <= 0) {
+            gameState.particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = p.life;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Render floating +1 popups
+        for (let i = gameState.floatingPopups.length - 1; i >= 0; i--) {
+          const fp = gameState.floatingPopups[i];
+          fp.y -= 1.1;
+          fp.life -= 0.025;
+          if (fp.life <= 0) {
+            gameState.floatingPopups.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = fp.life;
+          ctx.font = 'bold 14px "DM Mono", monospace';
+          ctx.fillStyle = fp.color;
+          ctx.textAlign = 'center';
+          ctx.fillText(fp.text, fp.x, fp.y);
+          ctx.restore();
+        }
+
+        // Always draw basket
+        drawBasket(ctx, gameState.basket);
+      }
+
+      requestAnimationFrame(gameLoop);
+    }
+
+    // Close modals when clicking outside backdrop
+    document.getElementById('openwhen-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'openwhen-modal') closeOpenWhenModal();
+    });
+    document.getElementById('coupon-confirm-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'coupon-confirm-modal') closeCouponConfirmModal();
+    });
+  </script>
+</body>
+</html>
